@@ -39,7 +39,7 @@ Console.WriteLine($" Hi {name}! Lass uns dein {lieblingshobby}-Level steigern. "
 while (laeuft)
 {
     Console.WriteLine();
-    Console.WriteLine("1 = Aktivatät eintragen | 2 = Forschritt | 3 = Logbuch | 4 = Löschen | 5 = Challenge des Tages | 0 = Beenden ");
+    Console.WriteLine("1 = Aktivatät eintragen | 2 = Forschritt | 3 = Logbuch | 4 = Löschen | 5 = Challenge des Tages | 6 = Meistgespieltes Hobby (7 Tage) | 0 = Beenden ");
     Console.Write("Deine Wahl: ");
     string wahl = Console.ReadLine() ?? "";
 
@@ -59,6 +59,9 @@ while (laeuft)
             break;
         case "5":
             ChallengeDesTages();
+            break;
+        case "6":
+            MeistgespieltesHobbyZeigen();
             break;
         case "0":
             laeuft = false;
@@ -263,6 +266,56 @@ void ChallengeDesTages()
     else
     {
         Console.WriteLine("Kein Problem, versuch es später noch einmal!");
+    }
+}
+// Menüpunkt 6: Meistgespieltes Hobby der letzten 7 Tage
+void MeistgespieltesHobbyZeigen()
+{
+    Console.WriteLine("---Meistgespieltes Hobby der letzten 7 Tage---");
+
+    DateTime heute = DateTime.Today;
+    DateTime vor7Tagen = heute.AddDays(-6);
+    List<string> bereitsGezahlt = new List<string>();
+    string meistgespieltesHobby = "";
+    int meistgespielteMinuten = 0;
+
+    foreach (Aktivitaet eintrag in aktivitaeten)
+    {
+        if (eintrag.Datum.Date >= vor7Tagen && eintrag.Datum.Date <= heute)
+        {
+            string aktuellesHobby = eintrag.Hobby;
+            if (!bereitsGezahlt.Contains(aktuellesHobby))
+            {
+                bereitsGezahlt.Add(aktuellesHobby);
+                int hobbySumme = 0;
+
+                foreach (Aktivitaet andererEintrag in aktivitaeten)
+                {
+                    if (andererEintrag.Datum.Date >= vor7Tagen &&
+                        andererEintrag.Datum.Date <= heute &&
+                        andererEintrag.Hobby == aktuellesHobby)
+                    {
+                        hobbySumme += andererEintrag.Minuten;
+                    }
+                }
+
+                if (hobbySumme > meistgespielteMinuten)
+                {
+                    meistgespielteMinuten = hobbySumme;
+                    meistgespieltesHobby = aktuellesHobby;
+                }
+            }
+        }
+    }
+
+    if (meistgespieltesHobby == "")
+    {
+        Console.WriteLine("In den letzten 7 Tagen gibt es noch keine Aktivitäten.");
+    }
+    else
+    {
+        Console.WriteLine($"Meistgespieltes Hobby: {meistgespieltesHobby}");
+        Console.WriteLine($"Gesamte Spielzeit: {meistgespielteMinuten} Minuten");
     }
 }
 // Hilfmethoden
