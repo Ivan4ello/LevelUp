@@ -14,4 +14,4 @@ Program.cs vorkommen.Brauchst du etwas Neues, erkläre es in einem Kommentar.
 - Installiere keine zusätzlichen Pakete.
 ## Prüfen
 - Führe nach jeder Änderung "dotnet build" aus. Es darf keine Fehler geben.
-- Jede neue Rechnenlogik kommt in XpRechner und bekommt Tests. dotnet test LevelUp.Tests muss grün sein
+- Jede neue Rechnenlogik kommt in XpRechner und bekommt Tests. dotnet test LevelUp.Tests muss grün sein.
