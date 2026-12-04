@@ -152,7 +152,7 @@ void AktivitaetEintragen()
 void FortschrittZeigen()
 {
     Console.WriteLine("---Dein Fortschritt---");
-    int level = BerechneLevel(gesamt_xp);
+    int level = XpRechner.BerechneLevel(gesamt_xp);
     string rang = BestimmeRang(level);
     int bisZumNaechsten = 500 - (gesamt_xp % 500);
 
@@ -319,10 +319,6 @@ void MeistgespieltesHobbyZeigen()
     }
 }
 // Hilfmethoden
-int BerechneLevel(int xp)
-{
-    return (xp / 500) + 1;
-}
 string BestimmeRang(int level)
 {
     if (level >= 10) return "Legende";
