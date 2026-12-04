@@ -39,7 +39,7 @@ Console.WriteLine($" Hi {name}! Lass uns dein {lieblingshobby}-Level steigern. "
 while (laeuft)
 {
     Console.WriteLine();
-    Console.WriteLine("1 = Aktivatät eintragen | 2 = Forschritt | 3 = Logbuch | 4 = Löschen | 5 = Challenge des Tages | 6 = Meistgespieltes Hobby (7 Tage) | 0 = Beenden ");
+    Console.WriteLine("1 = Aktivatät eintragen | 2 = Forschritt | 3 = Logbuch | 4 = Löschen | 5 = Challenge des Tages | 6 = Meistgespieltes Hobby (7 Tage) | 7 = Meine Abzeichen | 0 = Beenden ");
     Console.Write("Deine Wahl: ");
     string wahl = Console.ReadLine() ?? "";
 
@@ -62,6 +62,9 @@ while (laeuft)
             break;
         case "6":
             MeistgespieltesHobbyZeigen();
+            break;
+        case "7":
+            MeineAbzeichenZeigen();
             break;
         case "0":
             laeuft = false;
@@ -316,6 +319,23 @@ void MeistgespieltesHobbyZeigen()
     {
         Console.WriteLine($"Meistgespieltes Hobby: {meistgespieltesHobby}");
         Console.WriteLine($"Gesamte Spielzeit: {meistgespielteMinuten} Minuten");
+    }
+}
+// Menüpunkt 7: Eigene Abzeichen anzeigen
+void MeineAbzeichenZeigen()
+{
+    Console.WriteLine("---Meine Abzeichen---");
+    List<string> abzeichen = AbzeichenPruefer.PruefeAbzeichen(aktivitaeten, gesamt_xp);
+
+    if (abzeichen.Count == 0)
+    {
+        Console.WriteLine("Du hast noch keine Abzeichen. Weiter so!");
+        return;
+    }
+
+    foreach (string einzelnesAbzeichen in abzeichen)
+    {
+        Console.WriteLine($"- {einzelnesAbzeichen}");
     }
 }
 // Hilfmethoden
