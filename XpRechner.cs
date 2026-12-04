@@ -2,7 +2,7 @@ public static class XpRechner
 {
     public static int BerechneXp(int minuten)
     {
-        return minuten * 10;
+        return minuten * 11;
     }
 
     public static int BerechneLevel(int xp)
